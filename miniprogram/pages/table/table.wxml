@@ -1,0 +1,65 @@
+<view class="container">
+  <view class="table-info card">
+    <view class="table-number">{{table.tableNumber}}号桌</view>
+    <view class="table-type">{{table.tableType}}</view>
+    <view class="table-status {{table.status}}">状态: {{table.status}}</view>
+  </view>
+
+  <view class="store-info card">
+    <view class="store-name">{{store.name}}</view>
+    <view class="store-address">{{store.address}}</view>
+    <view class="price-info">
+      <text class="price">¥{{store.pricePerHour}}/小时</text>
+      <text class="deposit">押金 ¥{{store.depositAmount}}</text>
+    </view>
+  </view>
+
+  <view class="action-section" wx:if="{{table.status === '空闲'}}">
+    <view class="section-title">选择时长</view>
+    <view class="duration-options">
+      <text 
+        class="duration-option {{selectedDuration === 1 ? 'active' : ''}}"
+        bindtap="selectDuration"
+        data-duration="1"
+      >1小时</text>
+      <text 
+        class="duration-option {{selectedDuration === 2 ? 'active' : ''}}"
+        bindtap="selectDuration"
+        data-duration="2"
+      >2小时</text>
+      <text 
+        class="duration-option {{selectedDuration === 3 ? 'active' : ''}}"
+        bindtap="selectDuration"
+        data-duration="3"
+      >3小时</text>
+      <text 
+        class="duration-option {{selectedDuration === 4 ? 'active' : ''}}"
+        bindtap="selectDuration"
+        data-duration="4"
+      >4小时</text>
+    </view>
+
+    <view class="price-summary">
+      <text>台费: ¥{{totalAmount}}</text>
+      <text>押金: ¥{{store.depositAmount}}</text>
+      <text class="total">合计: ¥{{totalAmount + store.depositAmount}}</text>
+    </view>
+
+    <button class="btn-primary book-btn" bindtap="confirmBooking">立即下单</button>
+  </view>
+
+  <view class="action-section" wx:if="{{table.status === '使用中' && currentOrder}}">
+    <view class="order-info card">
+      <view class="info-title">当前订单</view>
+      <view class="info-row">
+        <text>订单号</text>
+        <text>{{currentOrder.orderNo}}</text>
+      </view>
+      <view class="info-row">
+        <text>开始时间</text>
+        <text>{{formatTime(currentOrder.startTime)}}</text>
+      </view>
+    </view>
+    <button class="action-btn end" bindtap="endOrder">结束订单</button>
+  </view>
+</view>

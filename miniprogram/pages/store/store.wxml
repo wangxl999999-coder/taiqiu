@@ -1,0 +1,96 @@
+<view class="container">
+  <view class="store-header card">
+    <view class="store-name">{{store.name}}</view>
+    <view class="store-address">{{store.address}}</view>
+    <view class="store-meta">
+      <text>🕐 {{store.businessHours}}</text>
+      <text>📞 {{store.phone}}</text>
+    </view>
+    <view class="price-info">
+      <text class="price">¥{{store.pricePerHour}}</text>
+      <text class="unit">/小时</text>
+      <text class="deposit">押金 ¥{{store.depositAmount}}</text>
+    </view>
+  </view>
+
+  <view class="section-title">
+    <text>选择球桌</text>
+  </view>
+
+  <view class="table-grid">
+    <view 
+      class="table-item card {{table.status}}" 
+      wx:for="{{tables}}" 
+      wx:key="_id"
+      bindtap="selectTable"
+      data-table="{{item}}"
+    >
+      <view class="table-number">{{item.tableNumber}}</view>
+      <view class="table-type">{{item.tableType}}</view>
+      <view class="table-status">{{item.status}}</view>
+    </view>
+  </view>
+
+  <view class="booking-modal {{showBooking ? 'show' : ''}}" catchtap="closeBooking">
+    <view class="modal-content" catchtap="">
+      <view class="modal-title">预约时段</view>
+      
+      <view class="date-selector">
+        <text>选择日期</text>
+        <picker mode="date" value="{{selectedDate}}" bindchange="onDateChange">
+          <view class="picker-value">{{selectedDate}}</view>
+        </picker>
+      </view>
+
+      <view class="time-selector">
+        <text>开始时间</text>
+        <picker mode="time" value="{{startTime}}" bindchange="onStartTimeChange">
+          <view class="picker-value">{{startTime}}</view>
+        </picker>
+      </view>
+
+      <view class="duration-selector">
+        <text>时长</text>
+        <view class="duration-options">
+          <text 
+            class="duration-option {{selectedDuration === 1 ? 'active' : ''}}"
+            bindtap="selectDuration"
+            data-duration="1"
+          >1小时</text>
+          <text 
+            class="duration-option {{selectedDuration === 2 ? 'active' : ''}}"
+            bindtap="selectDuration"
+            data-duration="2"
+          >2小时</text>
+          <text 
+            class="duration-option {{selectedDuration === 3 ? 'active' : ''}}"
+            bindtap="selectDuration"
+            data-duration="3"
+          >3小时</text>
+          <text 
+            class="duration-option {{selectedDuration === 4 ? 'active' : ''}}"
+            bindtap="selectDuration"
+            data-duration="4"
+          >4小时</text>
+        </view>
+      </view>
+
+      <view class="price-summary">
+        <view class="summary-row">
+          <text>台费</text>
+          <text>¥{{totalAmount}}</text>
+        </view>
+        <view class="summary-row">
+          <text>押金</text>
+          <text>¥{{store.depositAmount}}</text>
+        </view>
+        <view class="summary-row total">
+          <text>合计</text>
+          <text>¥{{totalAmount + store.depositAmount}}</text>
+        </view>
+      </view>
+
+      <button class="btn-primary confirm-btn" bindtap="confirmBooking">确认下单</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,148 @@
+.table-info {
+  text-align: center;
+  padding: 50rpx 30rpx;
+}
+
+.table-number {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  margin-bottom: 15rpx;
+}
+
+.table-type {
+  display: block;
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+}
+
+.table-status {
+  display: inline-block;
+  padding: 10rpx 30rpx;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+}
+
+.table-status.空闲 {
+  background: #e8f7ef;
+  color: #07c160;
+}
+
+.table-status.使用中 {
+  background: #fff7e6;
+  color: #ff976a;
+}
+
+.store-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 15rpx;
+}
+
+.store-address {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+}
+
+.price-info {
+  display: flex;
+  justify-content: space-between;
+}
+
+.price-info .price {
+  color: #ee0a24;
+  font-weight: bold;
+  font-size: 28rpx;
+}
+
+.price-info .deposit {
+  color: #999;
+}
+
+.action-section {
+  padding: 0 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin: 40rpx 0 30rpx;
+}
+
+.duration-options {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.duration-option {
+  flex: 1;
+  padding: 30rpx 20rpx;
+  text-align: center;
+  background: white;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  border: 2rpx solid transparent;
+}
+
+.duration-option.active {
+  border-color: #1989fa;
+  background: #e8f3ff;
+  color: #1989fa;
+}
+
+.price-summary {
+  padding: 30rpx;
+  background: #f9f9f9;
+  border-radius: 16rpx;
+  margin-bottom: 30rpx;
+}
+
+.price-summary text {
+  display: block;
+  padding: 10rpx 0;
+  font-size: 28rpx;
+}
+
+.price-summary .total {
+  font-weight: bold;
+  font-size: 32rpx;
+  color: #ee0a24;
+  padding-top: 20rpx;
+  margin-top: 10rpx;
+  border-top: 1rpx solid #eee;
+}
+
+.book-btn {
+  width: 100%;
+}
+
+.order-info {
+  margin-bottom: 30rpx;
+}
+
+.info-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 15rpx 0;
+  font-size: 28rpx;
+}
+
+.action-btn.end {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  background: #ee0a24;
+  color: white;
+  border: none;
+}

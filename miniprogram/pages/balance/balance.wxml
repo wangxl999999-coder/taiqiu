@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="balance-info card">
+    <text class="label">当前余额</text>
+    <text class="amount">¥{{userInfo.balance || 0}}</text>
+  </view>
+
+  <view class="section-title">选择充值金额</view>
+
+  <view class="amount-options">
+    <text 
+      class="amount-option {{selectedAmount === 50 ? 'active' : ''}}"
+      bindtap="selectAmount"
+      data-amount="50"
+    >¥50</text>
+    <text 
+      class="amount-option {{selectedAmount === 100 ? 'active' : ''}}"
+      bindtap="selectAmount"
+      data-amount="100"
+    >¥100</text>
+    <text 
+      class="amount-option {{selectedAmount === 200 ? 'active' : ''}}"
+      bindtap="selectAmount"
+      data-amount="200"
+    >¥200</text>
+    <text 
+      class="amount-option {{selectedAmount === 500 ? 'active' : ''}}"
+      bindtap="selectAmount"
+      data-amount="500"
+    >¥500</text>
+  </view>
+
+  <view class="custom-amount">
+    <text>自定义金额</text>
+    <input 
+      type="digit" 
+      placeholder="请输入金额" 
+      value="{{customAmount}}"
+      bindinput="onCustomAmountInput"
+    />
+  </view>
+
+  <button class="btn-primary recharge-btn" bindtap="doRecharge">立即充值</button>
+</view>

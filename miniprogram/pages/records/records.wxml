@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="tabs">
+    <text 
+      class="tab {{activeTab === 'all' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="all"
+    >全部</text>
+    <text 
+      class="tab {{activeTab === 'recharge' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="recharge"
+    >充值</text>
+    <text 
+      class="tab {{activeTab === 'consume' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="consume"
+    >消费</text>
+    <text 
+      class="tab {{activeTab === 'refund' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="refund"
+    >退款</text>
+  </view>
+
+  <view class="record-list">
+    <view class="empty" wx:if="{{records.length === 0}}">
+      <text>暂无记录</text>
+    </view>
+
+    <view class="record-item card" wx:for="{{records}}" wx:key="_id">
+      <view class="record-left">
+        <text class="record-type {{item.type}}">{{getTypeText(item.type)}}</text>
+        <text class="record-time">{{formatTime(item.createTime)}}</text>
+      </view>
+      <view class="record-right">
+        <text class="record-amount {{item.type}}">{{getAmountText(item)}}</text>
+        <text class="record-balance">余额 ¥{{item.balanceAfter}}</text>
+      </view>
+    </view>
+  </view>
+</view>

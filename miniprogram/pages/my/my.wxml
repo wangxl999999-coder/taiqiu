@@ -1,0 +1,49 @@
+<view class="container">
+  <view class="user-header card">
+    <image class="avatar" src="{{userInfo.avatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+    <view class="user-info">
+      <view class="nickname">{{userInfo.nickname || '微信用户'}}</view>
+      <view class="phone">{{userInfo.phone || '未绑定手机号'}}</view>
+    </view>
+  </view>
+
+  <view class="balance-card card" bindtap="goToBalance">
+    <view class="balance-item">
+      <text class="label">账户余额</text>
+      <text class="amount">¥{{userInfo.balance || 0}}</text>
+    </view>
+    <view class="balance-item">
+      <text class="label">押金</text>
+      <text class="amount">¥{{userInfo.deposit || 0}}</text>
+    </view>
+    <text class="arrow">></text>
+  </view>
+
+  <view class="menu-list card">
+    <view class="menu-item" bindtap="goToOrders">
+      <text class="icon">📋</text>
+      <text class="text">我的订单</text>
+      <text class="arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goToRecords">
+      <text class="icon">📊</text>
+      <text class="text">消费记录</text>
+      <text class="arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goToMap">
+      <text class="icon">📍</text>
+      <text class="text">附近门店</text>
+      <text class="arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="showService">
+      <text class="icon">💬</text>
+      <text class="text">联系客服</text>
+      <text class="arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="showAbout">
+      <text class="icon">ℹ️</text>
+      <text class="text">关于我们</text>
+      <text class="arrow">></text>
+    </view>
+  </view>
+</view>

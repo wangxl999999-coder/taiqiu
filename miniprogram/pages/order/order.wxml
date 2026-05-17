@@ -1,0 +1,66 @@
+<view class="container">
+  <view class="tabs">
+    <text 
+      class="tab {{activeTab === 'all' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="all"
+    >全部</text>
+    <text 
+      class="tab {{activeTab === 'paid' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="paid"
+    >待使用</text>
+    <text 
+      class="tab {{activeTab === 'ongoing' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="ongoing"
+    >进行中</text>
+    <text 
+      class="tab {{activeTab === 'completed' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="completed"
+    >已完成</text>
+  </view>
+
+  <view class="order-list">
+    <view class="empty" wx:if="{{orders.length === 0}}">
+      <text>暂无订单</text>
+    </view>
+    
+    <view 
+      class="order-item card" 
+      wx:for="{{orders}}" 
+      wx:key="_id"
+      bindtap="goToDetail"
+      data-id="{{item._id}}"
+    >
+      <view class="order-header">
+        <text class="order-no">{{item.orderNo}}</text>
+        <text class="order-status {{item.status}}">{{item.status}}</text>
+      </view>
+      
+      <view class="order-content">
+        <view class="store-info">
+          <text class="store-name">{{item.storeId.name}}</text>
+          <text class="table-no">{{item.tableId.tableNumber}}号桌</text>
+        </view>
+        <view class="time-info">
+          <text>预订: {{formatTime(item.bookedStartTime)}}</text>
+        </view>
+        <view class="price-info">
+          <text>时长: {{item.duration}}小时</text>
+          <text class="amount">¥{{item.totalAmount}}</text>
+        </view>
+      </view>
+
+      <view class="order-actions" wx:if="{{item.status === '已支付'}}">
+        <button class="action-btn cancel" catchtap="cancelOrder" data-id="{{item._id}}">取消订单</button>
+        <button class="action-btn checkin" catchtap="checkIn" data-id="{{item._id}}">立即核销</button>
+      </view>
+
+      <view class="order-actions" wx:if="{{item.status === '进行中'}}">
+        <button class="action-btn end" catchtap="endOrder" data-id="{{item._id}}">结束订单</button>
+      </view>
+    </view>
+  </view>
+</view>

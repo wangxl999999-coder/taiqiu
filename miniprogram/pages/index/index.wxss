@@ -1,0 +1,168 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40rpx 20rpx;
+}
+
+.welcome .title {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #1989fa;
+  margin-bottom: 10rpx;
+}
+
+.welcome .subtitle {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+}
+
+.balance-card {
+  background: linear-gradient(135deg, #1989fa 0%, #07c160 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.balance-info, .deposit-info {
+  margin-right: 60rpx;
+}
+
+.balance-info .label, .deposit-info .label {
+  display: block;
+  font-size: 24rpx;
+  opacity: 0.8;
+  margin-bottom: 10rpx;
+}
+
+.balance-info .amount, .deposit-info .amount {
+  font-size: 40rpx;
+  font-weight: bold;
+}
+
+.recharge-btn {
+  position: absolute;
+  right: 30rpx;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: none;
+  border-radius: 40rpx;
+  padding: 10rpx 30rpx;
+  font-size: 28rpx;
+}
+
+.quick-actions {
+  display: flex;
+  justify-content: space-around;
+  padding: 40rpx 0;
+  background: white;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.action-item .icon {
+  font-size: 48rpx;
+  margin-bottom: 10rpx;
+}
+
+.action-item text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.section {
+  margin-top: 30rpx;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20rpx 20rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.section-title .more {
+  font-size: 26rpx;
+  color: #1989fa;
+  font-weight: normal;
+}
+
+.store-item {
+  margin-bottom: 20rpx;
+}
+
+.store-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.store-address {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 15rpx;
+}
+
+.store-info {
+  display: flex;
+  justify-content: space-between;
+}
+
+.store-info .price {
+  color: #ee0a24;
+  font-weight: bold;
+}
+
+.store-info .distance {
+  color: #999;
+}
+
+.order-card {
+  background: white;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.order-no {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.order-status {
+  font-size: 26rpx;
+  font-weight: bold;
+}
+
+.order-info {
+  font-size: 28rpx;
+  margin-bottom: 15rpx;
+}
+
+.countdown {
+  text-align: center;
+  padding: 20rpx;
+  background: #fff7e6;
+  border-radius: 8rpx;
+  color: #ff976a;
+  font-weight: bold;
+}

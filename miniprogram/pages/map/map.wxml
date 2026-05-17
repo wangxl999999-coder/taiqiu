@@ -1,0 +1,31 @@
+<view class="container">
+  <view class="map-container">
+    <map 
+      id="map"
+      longitude="{{longitude}}" 
+      latitude="{{latitude}}"
+      markers="{{markers}}"
+      scale="15"
+      show-location
+      bindmarkertap="onMarkerTap"
+    ></map>
+  </view>
+
+  <view class="store-list">
+    <view 
+      class="store-item card {{selectedStoreId === item._id ? 'active' : ''}}"
+      wx:for="{{stores}}" 
+      wx:key="_id"
+      bindtap="selectStore"
+      data-store="{{item}}"
+    >
+      <view class="store-name">{{item.name}}</view>
+      <view class="store-address">{{item.address}}</view>
+      <view class="store-info">
+        <text class="price">¥{{item.pricePerHour}}/小时</text>
+        <text class="hours">{{item.businessHours}}</text>
+      </view>
+      <button class="go-btn" catchtap="goToStore" data-id="{{item._id}}">进入</button>
+    </view>
+  </view>
+</view>

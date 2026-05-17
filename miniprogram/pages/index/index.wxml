@@ -1,0 +1,78 @@
+<view class="container">
+  <view class="header">
+    <view class="welcome">
+      <text class="title">🎱 自助台球</text>
+      <text class="subtitle">无人值守 · 自助服务</text>
+    </view>
+    <view class="user-info" bindtap="goToMy">
+      <image class="avatar" src="{{userInfo.avatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+    </view>
+  </view>
+
+  <view class="balance-card card">
+    <view class="balance-info">
+      <text class="label">账户余额</text>
+      <text class="amount">¥{{userInfo.balance || 0}}</text>
+    </view>
+    <view class="deposit-info">
+      <text class="label">押金</text>
+      <text class="amount">¥{{userInfo.deposit || 0}}</text>
+    </view>
+    <button class="recharge-btn" bindtap="goToRecharge">充值</button>
+  </view>
+
+  <view class="quick-actions">
+    <view class="action-item" bindtap="goToMap">
+      <view class="icon">📍</view>
+      <text>地图找店</text>
+    </view>
+    <view class="action-item" bindtap="goToOrder">
+      <view class="icon">📋</view>
+      <text>我的订单</text>
+    </view>
+    <view class="action-item" bindtap="goToRecords">
+      <view class="icon">📊</view>
+      <text>消费记录</text>
+    </view>
+    <view class="action-item" bindtap="showQRCode">
+      <view class="icon">📱</view>
+      <text>扫码核销</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">
+      <text>附近门店</text>
+      <text class="more" bindtap="goToMap">查看更多 ></text>
+    </view>
+    <view class="store-list">
+      <view class="store-item card" wx:for="{{stores}}" wx:key="_id" bindtap="goToStore" data-id="{{item._id}}">
+        <view class="store-name">{{item.name}}</view>
+        <view class="store-address">{{item.address}}</view>
+        <view class="store-info">
+          <text class="price">¥{{item.pricePerHour}}/小时</text>
+          <text class="distance">{{item.businessHours}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{currentOrder}}">
+    <view class="section-title">
+      <text>进行中的订单</text>
+    </view>
+    <view class="order-card card" bindtap="goToOrderDetail" data-id="{{currentOrder._id}}">
+      <view class="order-header">
+        <text class="order-no">订单号: {{currentOrder.orderNo}}</text>
+        <text class="order-status text-success">{{currentOrder.status}}</text>
+      </view>
+      <view class="order-info">
+        <text>{{currentOrder.storeId.name}}</text>
+        <text>{{currentOrder.tableId.tableNumber}}号桌</text>
+      </view>
+      <view class="countdown" wx:if="{{currentOrder.status === '进行中'}}">
+        <text>剩余时间: {{countdown}}</text>
+      </view>
+    </view>
+  </view>
+</view>

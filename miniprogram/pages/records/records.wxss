@@ -1,0 +1,99 @@
+.tabs {
+  display: flex;
+  background: white;
+  padding: 20rpx;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 15rpx 0;
+  font-size: 28rpx;
+  color: #666;
+  border-radius: 8rpx;
+}
+
+.tab.active {
+  background: #e8f3ff;
+  color: #1989fa;
+  font-weight: bold;
+}
+
+.record-list {
+  padding: 0 20rpx;
+}
+
+.empty {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.record-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.record-type {
+  display: block;
+  font-size: 30rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.record-type.充值 {
+  color: #07c160;
+}
+
+.record-type.消费 {
+  color: #ee0a24;
+}
+
+.record-type.退款 {
+  color: #1989fa;
+}
+
+.record-type.押金扣除 {
+  color: #ff976a;
+}
+
+.record-type.押金退还 {
+  color: #07c160;
+}
+
+.record-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.record-right {
+  text-align: right;
+}
+
+.record-amount {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.record-amount.充值,
+.record-amount.退款,
+.record-amount.押金退还 {
+  color: #07c160;
+}
+
+.record-amount.消费,
+.record-amount.押金扣除 {
+  color: #ee0a24;
+}
+
+.record-balance {
+  font-size: 24rpx;
+  color: #999;
+}
